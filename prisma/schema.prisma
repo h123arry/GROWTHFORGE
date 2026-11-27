@@ -97,3 +97,14 @@ model CampaignActivity {
   @@index([campaignId, status])
   @@index([participantId, createdAt])
 }
+
+
+model LoginThrottle {
+  key             String   @id
+  attempts        Int      @default(0)
+  windowStartedAt DateTime @default(now())
+  blockedUntil    DateTime?
+  updatedAt       DateTime @updatedAt
+
+  @@index([blockedUntil])
+}
