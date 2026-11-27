@@ -24,7 +24,8 @@ A campaign workspace and opt-in creator-promotion community. The product is desi
 3. Set `DATABASE_URL` and a random `AUTH_SECRET` of at least 32 characters.
 4. Run `npm install`.
 5. Run `npx prisma generate && npx prisma db push`.
-6. Run `npm run dev` and open http://localhost:3000.
+6. For a fresh database, run `npx prisma migrate deploy`.
+7. Run `npm run dev` and open http://localhost:3000.
 
 ## Participant flow
 1. Register or sign in.
@@ -41,7 +42,7 @@ This platform does not create or operate fake accounts, collect social-media pas
 
 ## Still required before production
 - Run and verify the CI build against this exact commit.
-- Provision PostgreSQL and apply the Prisma schema.
+- Provision PostgreSQL and apply the checked-in Prisma migration (`npx prisma migrate deploy`).
 - Add email verification, password reset, abuse reporting, moderation, and audit logs.
 - Add admin review roles and secure operational controls.
 - Add a real background worker only for compliant notification/distribution tasks.
