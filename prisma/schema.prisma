@@ -29,6 +29,7 @@ enum ActivityStatus {
   CLAIMED
   COMPLETED
   REJECTED
+  NEEDS_REVIEW
 }
 
 model User {
@@ -40,6 +41,21 @@ model User {
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   campaigns    Campaign[]
+  participantProfile ParticipantProfile?
+  activities   CampaignActivity[] @relation("ParticipantActivities")
+}
+
+model ParticipantProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country        String
+  interests      String[]
+  bio            String?
+  consentedAt    DateTime
+  isAvailable    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }
 
 model Campaign {
@@ -67,12 +83,15 @@ model CampaignActivity {
   campaignId    String
   campaign      Campaign       @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   participantId String
+  participant   User           @relation("ParticipantActivities", fields: [participantId], references: [id], onDelete: Cascade)
   action        String
   status        ActivityStatus @default(PENDING)
   proofUrl      String?
+  participantNote String?
   createdAt     DateTime       @default(now())
   completedAt   DateTime?
 
   @@unique([campaignId, participantId, action])
   @@index([campaignId, status])
+  @@index([participantId, createdAt])
 }
