@@ -1,0 +1,26 @@
+name: GROWTHFORGE CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - name: Validate Prisma schema
+        run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/growthforge
+      - name: Build application
+        run: npm run build
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/growthforge
+          AUTH_SECRET: ci-only-secret-value-at-least-32-characters-long
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
