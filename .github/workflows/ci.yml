@@ -18,6 +18,10 @@ jobs:
         run: npx prisma validate
         env:
           DATABASE_URL: postgresql://ci:ci@localhost:5432/growthforge
+      - name: TypeScript check
+        run: npm run typecheck
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/growthforge
       - name: Build application
         run: npm run build
         env:
