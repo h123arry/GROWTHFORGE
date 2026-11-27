@@ -13,7 +13,10 @@ A campaign workspace and opt-in creator-promotion community. The product is desi
 - Submission of a public link to a participant's own disclosed promotional post
 - Campaign-owner evidence review with approve/reject decisions
 - Dashboard links to the community and campaign review screens
-- GitHub Actions workflow for Prisma validation and Next.js build
+- Persistent per-email login throttling after repeated failed attempts
+- HTTPS-only campaign destination and evidence links
+- Security response headers and a database-aware `/api/health` endpoint
+- GitHub Actions workflow for Prisma validation, TypeScript checking, and Next.js build
 
 ## Local setup
 1. Install Node.js 20.9+ and PostgreSQL.
@@ -39,7 +42,7 @@ This platform does not create or operate fake accounts, collect social-media pas
 ## Still required before production
 - Run and verify the CI build against this exact commit.
 - Provision PostgreSQL and apply the Prisma schema.
-- Add email verification, password reset, login throttling, abuse reporting, moderation, and audit logs.
+- Add email verification, password reset, abuse reporting, moderation, and audit logs.
 - Add admin review roles and secure operational controls.
 - Add a real background worker only for compliant notification/distribution tasks.
 - Add approved provider integrations where their terms and APIs permit them.
