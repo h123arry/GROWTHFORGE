@@ -9,7 +9,7 @@ A campaign workspace and opt-in creator-promotion community. The product is desi
 - Campaign draft creation, listing, and queue/pause/resume/cancel controls
 - Participant profile with country, interests, availability, and explicit consent
 - Campaign discovery for eligible creator-awareness briefs
-- One-time opt-in campaign participation, with participant capacity checks
+- One-time opt-in campaign participation, with participant capacity checks and pre-submission withdrawal
 - Submission of a public link to a participant's own disclosed promotional post
 - Campaign-owner evidence review with approve/reject decisions
 - Dashboard links to the community and campaign review screens
