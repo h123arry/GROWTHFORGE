@@ -7,50 +7,72 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum CampaignStatus { DRAFT QUEUED ACTIVE PAUSED COMPLETED CANCELLED FAILED }
-enum CampaignGoal { PROFILE_VISITS CONTENT_VIEWS WEBSITE_CLICKS CREATOR_AWARENESS }
-enum ActivityStatus { PENDING CLAIMED COMPLETED REJECTED }
+enum CampaignStatus {
+  DRAFT
+  QUEUED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+enum CampaignGoal {
+  PROFILE_VISITS
+  CONTENT_VIEWS
+  WEBSITE_CLICKS
+  CREATOR_AWARENESS
+}
+
+enum ActivityStatus {
+  PENDING
+  CLAIMED
+  COMPLETED
+  REJECTED
+}
 
 model User {
-  id String @id @default(cuid())
-  email String @unique
+  id           String     @id @default(cuid())
+  email        String     @unique
   passwordHash String
-  displayName String
-  role String @default("CUSTOMER")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  campaigns Campaign[]
+  displayName  String
+  role         String     @default("CUSTOMER")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  campaigns    Campaign[]
 }
 
 model Campaign {
-  id String @id @default(cuid())
-  ownerId String
-  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  title String
-  platform String
-  targetUrl String
-  goal CampaignGoal
-  targetActions Int
-  completedCount Int @default(0)
-  status CampaignStatus @default(DRAFT)
-  notes String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  activities CampaignActivity[]
+  id             String            @id @default(cuid())
+  ownerId        String
+  owner          User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title          String
+  platform       String
+  targetUrl      String
+  goal           CampaignGoal
+  targetActions  Int
+  completedCount Int               @default(0)
+  status         CampaignStatus    @default(DRAFT)
+  notes          String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  activities     CampaignActivity[]
+
   @@index([ownerId, createdAt])
   @@index([status, createdAt])
 }
 
 model CampaignActivity {
-  id String @id @default(cuid())
-  campaignId String
-  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  id            String         @id @default(cuid())
+  campaignId    String
+  campaign      Campaign       @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   participantId String
-  action String
-  status ActivityStatus @default(PENDING)
-  proofUrl String?
-  createdAt DateTime @default(now())
-  completedAt DateTime?
+  action        String
+  status        ActivityStatus @default(PENDING)
+  proofUrl      String?
+  createdAt     DateTime       @default(now())
+  completedAt   DateTime?
+
   @@unique([campaignId, participantId, action])
   @@index([campaignId, status])
 }
