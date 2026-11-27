@@ -8,7 +8,7 @@ export async function GET(){
  if(!profile||!profile.isAvailable)return NextResponse.json({campaigns:[],needsProfile:true});
  const candidates=await db.campaign.findMany({
   where:{ownerId:{not:id},status:{in:["QUEUED","ACTIVE"]},goal:"CREATOR_AWARENESS",activities:{none:{participantId:id,action:"DISCLOSED_CONTENT_SHARING"}}},
-  include:{owner:{select:{displayName:true}},_count:{select:{activities:true}}},
+  include:{owner:{select:{displayName:true}},_count:{select:{activities:{where:{status:{not:"REJECTED"}}}}}},
   orderBy:{createdAt:"desc"},take:100
  });
  const interests=profile.interests.map(x=>x.toLowerCase());
