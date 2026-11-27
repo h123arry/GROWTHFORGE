@@ -70,6 +70,8 @@ model Campaign {
   completedCount Int               @default(0)
   status         CampaignStatus    @default(DRAFT)
   notes          String?
+  targetCountry  String?
+  audienceTags   String[] @default([])
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @updatedAt
   activities     CampaignActivity[]
